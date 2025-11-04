@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Clase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top left, #0e001a, #2e004f);
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        h2 {
+            color: #e0b3ff;
+            font-weight: 600;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 650px;
+            box-shadow: 0 0 25px rgba(120, 45, 180, 0.4);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #e0b3ff;
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 10px rgba(162, 91, 255, 0.5);
+            border-color: #a25bff;
+        }
+
+        textarea.form-control {
+            resize: none;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(90deg, #6a0dad, #8e2de2);
+            border: none;
+            font-weight: 600;
+            color: #fff;
+            border-radius: 10px;
+            padding: 0.6rem 1.5rem;
+            transition: 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background: linear-gradient(90deg, #8e2de2, #6a0dad);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary-custom {
+            background-color: transparent;
+            border: 1px solid #e0b3ff;
+            color: #e0b3ff;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 0.6rem 1.5rem;
+            transition: 0.3s;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: #e0b3ff;
+            color: #2e004f;
+        }
+
+        .btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .alert {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffb3b3;
+            text-align: center;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Editar la Información de la Clase</h2>
+
+    <div th:if="${error}" class="alert" th:text="${error}"></div>
+    <div th:if="${mensaje}" class="alert" th:text="${mensaje}"></div>
+
+    <form th:action="@{/clases/editar/{id}(id=${claseId})}" th:object="${aggClases}" method="post">
+
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre Asignatura</label>
+            <input maxlength="30" type="text" class="form-control" id="nombre" th:field="*{nombre}"
+                   th:disabled="${not#authorization.expression('hasRole(''RECTOR'')')}" placeholder="Ingrese nombre">
+        </div>
+
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea maxlength="100" class="form-control" id="descripcion" th:field="*{descripcion}"
+                      th:disabled="${not#authorization.expression('hasRole(''RECTOR'')')}" rows="3"
+                      placeholder="Descripción de la asignatura"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="salon" class="form-label">Salón</label>
+            <input type="number" class="form-control" id="salon" th:field="*{salon}"
+                   th:disabled="${not#authorization.expression('hasRole(''RECTOR'')')}" placeholder="Salón">
+        </div>
+
+        <div class="mb-3">
+            <label for="horaInicio" class="form-label">Horario de Entrada</label>
+            <input type="time" class="form-control" id="horaInicio" th:field="*{horaInicio}">
+        </div>
+
+        <div class="mb-3">
+            <label for="horaFin" class="form-label">Horario de Salida</label>
+            <input type="time" class="form-control" id="horaFin" th:field="*{horaFin}">
+        </div>
+
+        <div class="mb-3">
+            <label for="docenteEncargado" class="form-label">Docente Encargado</label>
+            <input type="text" class="form-control" id="docenteEncargado" th:field="*{docente}"
+                   th:disabled="${not#authorization.expression('hasRole(''RECTOR'')')}"
+                   placeholder="Nombre del docente" required>
+        </div>
+        <---
+        <div class="mb-3">
+            <label for="docenteEncargado" class="form-label" > DOCENTE ENCAARGADO</label>
+            <input type="text" class="form-control" id="docenteEncagado" th:field>
+        </div>
+
+----------------------
+
+        <div class="btns">
+            <button type="submit" class="btn btn-primary-custom">Guardar Cambios</button>
+            <a href="/clases" class="btn btn-secondary-custom">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
